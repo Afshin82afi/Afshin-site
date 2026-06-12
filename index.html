@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Afshin | Personal Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #020617;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* 🌌 Star Background */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at bottom, #0f172a, #020617);
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 20px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+      animation-delay: 0.5s;
+      color: #cbd5e1;
+    }
+
+    .typing {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #38bdf8;
+      border-right: 2px solid #38bdf8;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3s steps(30) forwards, blink 0.8s infinite;
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.6s;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      margin-top: 15px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform: translateY(30px);
+      opacity: 0;
+      transition: 0.6s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      background: rgba(255,255,255,0.08);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 260px }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+  <h1>Afshin</h1>
+  <p>Personal Website</p>
+  <div class="typing">Frontend Developer • Creative Mind • Learner</div>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <div class="card">
+    Personal introduction coming soon. This is a simple personal website template.
+  </div>
+</section>
+
+<section>
+  <h2>Interests</h2>
+  <div class="card">
+    Web Development<br/>
+    UI / UX Design<br/>
+    Technology<br/>
+    Building cool projects
+  </div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <div class="card">
+    Email: your-email@example.com
+  </div>
+</section>
+
+<footer>
+  © 2026 Afshin
+</footer>
+
+<script>
+/* 🌌 Star animation */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5,
+    speed: Math.random() * 0.5 + 0.2
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "white";
+
+  stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    s.y += s.speed;
+
+    if (s.y > canvas.height) {
+      s.y = 0;
+      s.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", resize);
+</script>
+
+<script>
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll(".card").forEach((el, i) => {
+        setTimeout(() => {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        }, i * 150);
+      });
+
+      const h2 = entry.target.querySelector("h2");
+      if (h2) {
+        h2.style.opacity = "1";
+        h2.style.transform = "translateY(0)";
+      }
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll("section").forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
